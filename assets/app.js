@@ -236,10 +236,11 @@
   function linkPills(p) {
     var h = '';
     if (p.pdf) h += '<a class="pill pdf" href="' + esc(p.pdf) + '" target="_blank" rel="noopener" data-stop>PDF</a>';
-    if (p.url) h += '<a class="pill" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" data-stop>' + (p.doi ? 'DOI' : 'Link') + '</a>';
+    if (p.url) h += '<a class="pill" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" data-stop>' + linkLabel(p) + '</a>';
     h += '<button class="pill" type="button" data-bibkey="' + esc(p.key) + '" data-stop>BibTeX</button>';
     return '<div class="links">' + h + '</div>';
   }
+  function linkLabel(p) { var u = p.url || ''; return /doi\.org/i.test(u) ? 'DOI' : /arxiv\.org/i.test(u) ? 'arXiv' : 'Link'; }
   function tagList(arr) { return arr.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(''); }
 
   function renderResults() {
@@ -451,7 +452,7 @@
     $('#drawerBody').scrollTop = 0;
     $('#drawerFoot').innerHTML =
       (p.pdf ? '<a class="btn primary" href="' + esc(p.pdf) + '" target="_blank" rel="noopener">Open PDF</a>' : '<button class="btn" disabled>PDF not available</button>') +
-      (p.url ? '<a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + (p.doi ? 'Open DOI' : 'Open link') + '</a>' : '') +
+      (p.url ? '<a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + ('Open ' + (linkLabel(p) === 'Link' ? 'link' : linkLabel(p))) + '</a>' : '') +
       '<button class="btn" id="copyBib" type="button">Copy BibTeX</button>' +
       '<button class="btn ghost" id="copyLink" type="button">Copy link</button>';
     $('#drawerPos').textContent = idx >= 0 ? (idx + 1) + ' of ' + VISIBLE.length : 'Paper ' + p.n;
